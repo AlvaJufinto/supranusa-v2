@@ -71,17 +71,17 @@
 
                       {{-- Product Preview --}}
                       @if ($product->image)
-                        <div class="aspect-video bg-slate-100">
+                        <div class="aspect-video bg-white">
                           <img src="{{ $product->image }}" alt="{{ $product->name }}"
-                            class="h-full w-full object-cover">
+                            class="h-full w-full object-contain">
                         </div>
                       @elseif ($product->file)
-                        <div class="relative aspect-video overflow-hidden bg-slate-100"
+                        <div class="relative aspect-video overflow-hidden bg-white"
                           data-pdf-preview="{{ $product->file }}">
 
-                          <canvas class="pdf-thumbnail absolute inset-0 h-full w-full object-cover"></canvas>
+                          <canvas class="pdf-thumbnail absolute inset-0 h-full w-full object-contain"></canvas>
 
-                          <div class="pdf-loading absolute inset-0 flex items-center justify-center bg-slate-100">
+                          <div class="pdf-loading absolute inset-0 flex items-center justify-center bg-white">
                             <div class="text-center">
                               <div
                                 class="mx-auto mb-1 h-5 w-5 animate-spin rounded-full border-2 border-slate-300 border-t-slate-700">
@@ -92,7 +92,7 @@
 
                         </div>
                       @else
-                        <div class="flex aspect-video items-center justify-center bg-slate-100 text-slate-400">
+                        <div class="flex aspect-video items-center justify-center bg-white text-slate-400">
                           No Image
                         </div>
                       @endif

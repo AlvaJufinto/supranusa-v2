@@ -33,7 +33,7 @@ export async function renderPdfThumbnail(container) {
         // PERUBAHAN 2: Serahkan urusan layouting ke CSS
         canvas.style.width = "100%";
         canvas.style.height = "100%";
-        canvas.style.objectFit = "cover";
+        canvas.style.objectFit = "contain";
 
         const ctx = canvas.getContext("2d");
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
