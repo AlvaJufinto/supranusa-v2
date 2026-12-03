@@ -23,14 +23,8 @@ class ProductController extends Controller
 		}
 
 		// ?brand only preselects a tab; the catalogue always shows every brand.
-		$sort = $request->input('sort', 'order');
-		match ($sort) {
-			'name_asc'  => $query->orderBy('name', 'asc'),
-			'name_desc' => $query->orderBy('name', 'desc'),
-			'newest'    => $query->orderBy('created_at', 'desc'),
-			'oldest'    => $query->orderBy('created_at', 'asc'),
-			default     => $query->orderBy('order'),
-		};
+		// Same BAC categories stay together (e.g. the BAC brand tab).
+		$query->orderBy('bac_category')->orderBy('order');
 
 		$products = $query->get();
 

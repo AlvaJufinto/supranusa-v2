@@ -60,6 +60,18 @@ class PublicPagesTest extends TestCase
         ], false);
     }
 
+    public function test_products_index_keeps_same_bac_category_together(): void
+    {
+        $brand = Brand::factory()->create();
+        Product::factory()->create(['brand_id' => $brand->id, 'status' => 'active', 'name' => 'Alpha One', 'bac_category' => 'alpha', 'order' => 1]);
+        Product::factory()->create(['brand_id' => $brand->id, 'status' => 'active', 'name' => 'Beta One', 'bac_category' => 'beta', 'order' => 2]);
+        Product::factory()->create(['brand_id' => $brand->id, 'status' => 'active', 'name' => 'Alpha Two', 'bac_category' => 'alpha', 'order' => 3]);
+
+        $response = $this->get(route('products.index'));
+
+        $response->assertSeeInOrder(['Alpha One', 'Alpha Two', 'Beta One']);
+    }
+
     public function test_products_index_search_works(): void
     {
         $brand = Brand::factory()->create();

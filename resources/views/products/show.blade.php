@@ -92,7 +92,7 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
           </svg>
 
-          <a href="{{ route('products.index') }}{{ request('brand') || request('sort') || request('search') ? '?' . http_build_query(array_filter(request()->only(['brand', 'sort', 'search']))) : '' }}"
+          <a href="{{ route('products.index') }}{{ request('brand') || request('search') ? '?' . http_build_query(array_filter(request()->only(['brand', 'search']))) : '' }}"
             class="hover:text-brand transition-colors">
             Products
           </a>
