@@ -23,8 +23,7 @@ class ProductController extends Controller
 		}
 
 		// ?brand only preselects a tab; the catalogue always shows every brand.
-		// Same BAC categories stay together (e.g. the BAC brand tab).
-		$query->orderBy('bac_category')->orderBy('order');
+		$query->bacOrdered();
 
 		$products = $query->get();
 

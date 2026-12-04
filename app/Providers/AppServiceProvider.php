@@ -33,7 +33,7 @@ class AppServiceProvider extends ServiceProvider
 		    if ($bacBrand) {
 		        $bacProducts = $bacBrand->products()
 		            ->active()
-		            ->ordered()
+		            ->bacOrdered()
 		            ->get()
 		            ->groupBy('bac_category');
 

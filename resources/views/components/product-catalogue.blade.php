@@ -71,9 +71,10 @@
 
                       {{-- Product Preview --}}
                       @if ($product->image)
-                        <div class="aspect-video bg-white">
+                        @php $naturalRatio = $brand->slug === 'tiger'; @endphp
+                        <div class="{{ $naturalRatio ? '' : 'aspect-video' }} bg-white">
                           <img src="{{ $product->image }}" alt="{{ $product->name }}"
-                            class="h-full w-full object-contain">
+                            class="w-full {{ $naturalRatio ? 'h-auto' : 'h-full object-cover' }}">
                         </div>
                       @elseif ($product->file)
                         <div class="relative aspect-video overflow-hidden bg-white"

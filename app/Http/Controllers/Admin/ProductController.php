@@ -17,15 +17,16 @@ class ProductController extends Controller
 	public function index(Request $request): View
 	{
 		$brands = Brand::ordered()->get();
-		$query = Product::with('brand')->ordered();
+		$isBrandFiltered = $request->filled('brand_id');
+		$query = Product::with('brand');
 
-		if ($request->filled('brand_id')) {
-			$query->where('brand_id', $request->brand_id);
+		if ($isBrandFiltered) {
+			$query->where('brand_id', $request->brand_id)->bacOrdered();
+		} else {
+			$query->ordered();
 		}
 
 		$products = $query->get();
-
-		$isBrandFiltered = $request->filled('brand_id');
 		$grouped = null;
 
 		if ($isBrandFiltered) {
@@ -37,7 +38,6 @@ class ProductController extends Controller
 					'display_name' => Str::upper(str_replace('_', ' ', $cat)),
 					'products' => $group->sortBy('order')->values(),
 				])
-				->sortBy(fn($item) => $item['products']->first()?->order ?? 999)
 				->values();
 		}
 

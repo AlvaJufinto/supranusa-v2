@@ -35,6 +35,28 @@ class Product extends Model
         return $query->orderBy('order');
     }
 
+    /**
+     * Configured BAC category order, then any other categories alphabetically, then product order.
+     */
+    public function scopeBacOrdered($query)
+    {
+        $categories = config('bac_categories', []);
+
+        if (!$categories) {
+            return $query->ordered();
+        }
+
+        $cases = 'CASE bac_category';
+        foreach ($categories as $index => $category) {
+            $cases .= " WHEN ? THEN {$index}";
+        }
+        $cases .= ' ELSE ' . count($categories) . ' END';
+
+        return $query->orderByRaw($cases, $categories)
+            ->orderBy('bac_category')
+            ->orderBy('order');
+    }
+
     protected static function booted(): void
     {
         static::observe(AssetUploadObserver::class);
