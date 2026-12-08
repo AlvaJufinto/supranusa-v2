@@ -74,7 +74,7 @@
                         @php $naturalRatio = $brand->slug === 'tiger'; @endphp
                         <div class="{{ $naturalRatio ? '' : 'aspect-video' }} bg-white">
                           <img src="{{ $product->image }}" alt="{{ $product->name }}"
-                            class="w-full {{ $naturalRatio ? 'h-auto' : 'h-full object-cover' }}">
+                            class="w-full {{ $naturalRatio ? 'h-auto' : 'h-full object-contain' }}">
                         </div>
                       @elseif ($product->file)
                         <div class="relative aspect-video overflow-hidden bg-white"
