@@ -45,7 +45,7 @@
                     </tr>
                     @foreach($section['products'] as $product)
                     <tr class="border-t border-slate-200">
-                        <td class="px-6 py-4">{{ $product->order }}</td>
+                        <td class="px-6 py-4"><x-inline-edit :product="$product" field="order" type="number" /></td>
                         <td class="px-6 py-4">
                             @if($product->image)
                                 <img src="{{ $product->image }}" alt="{{ $product->name }}" class="h-10 w-auto object-cover rounded border border-slate-200">
@@ -53,7 +53,7 @@
                                 <span class="text-slate-400 text-sm">—</span>
                             @endif
                         </td>
-                        <td class="px-6 py-4 font-medium">{{ $product->name }}</td>
+                        <td class="px-6 py-4 font-medium"><x-inline-edit :product="$product" field="name" /></td>
                         <td class="px-6 py-4 text-slate-500">{{ $product->brand?->name }}</td>
                         <td class="px-6 py-4">
                             <x-status-badge :status="$product->status" />
@@ -71,7 +71,7 @@
             @else
                 @forelse($products as $product)
                 <tr class="border-t border-slate-200">
-                    <td class="px-6 py-4">{{ $product->order }}</td>
+                    <td class="px-6 py-4"><x-inline-edit :product="$product" field="order" type="number" /></td>
                     <td class="px-6 py-4">
                         @if($product->image)
                             <img src="{{ $product->image }}" alt="{{ $product->name }}" class="h-10 w-auto object-cover rounded border border-slate-200">
@@ -79,7 +79,7 @@
                             <span class="text-slate-400 text-sm">—</span>
                         @endif
                     </td>
-                    <td class="px-6 py-4 font-medium">{{ $product->name }}</td>
+                    <td class="px-6 py-4 font-medium"><x-inline-edit :product="$product" field="name" /></td>
                     <td class="px-6 py-4 text-slate-500">{{ $product->brand?->name }}</td>
                     <td class="px-6 py-4">
                         <x-status-badge :status="$product->status" />
@@ -102,3 +102,86 @@
     </table>
 </div>
 @endsection
+
+@push('scripts')
+<script>
+  document.querySelectorAll('[data-inline-edit]').forEach(function (el) {
+    function start() {
+      if (el.dataset.editing === '1') return;
+      el.dataset.editing = '1';
+
+      var field = el.dataset.field;
+      var input = document.createElement('input');
+      input.type = el.dataset.type;
+      input.value = el.dataset.value;
+      input.className = 'rounded-lg border border-slate-300 px-2 py-1 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand';
+      input.style.width = Math.max(el.getBoundingClientRect().width + 24, 72) + 'px';
+
+      el.classList.add('hidden');
+      el.after(input);
+      input.focus();
+      input.select();
+
+      var done = false;
+
+      function cancel() {
+        if (done) return;
+        done = true;
+        input.remove();
+        el.classList.remove('hidden');
+        delete el.dataset.editing;
+      }
+
+      function save() {
+        if (done) return;
+        if (input.value.trim() === '' || input.value === el.dataset.value) return cancel();
+        done = true;
+        input.disabled = true;
+
+        var payload = {};
+        payload[field] = input.value;
+
+        fetch(el.dataset.url, {
+          method: 'PATCH',
+          headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content
+          },
+          body: JSON.stringify(payload)
+        })
+          .then(function (res) {
+            return res.json().then(function (data) {
+              if (!res.ok) throw new Error(data.message || 'Update failed');
+              return data;
+            });
+          })
+          .then(function (data) {
+            el.dataset.value = data[field];
+            el.textContent = data[field];
+            input.remove();
+            el.classList.remove('hidden');
+            delete el.dataset.editing;
+          })
+          .catch(function (err) {
+            input.remove();
+            el.classList.remove('hidden');
+            delete el.dataset.editing;
+            alert(err.message);
+          });
+      }
+
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') { e.preventDefault(); save(); }
+        if (e.key === 'Escape') { e.preventDefault(); cancel(); }
+      });
+      input.addEventListener('blur', save);
+    }
+
+    el.addEventListener('click', start);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
+    });
+  });
+</script>
+@endpush

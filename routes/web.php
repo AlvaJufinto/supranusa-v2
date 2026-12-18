@@ -39,6 +39,7 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
 	Route::get('/settings', [SettingController::class, 'index'])->name('settings.index');
 	Route::put('/settings', [SettingController::class, 'update'])->name('settings.update');
 	Route::resource('brands', BrandController::class);
+	Route::patch('products/{product}/inline', [AdminProductController::class, 'inlineUpdate'])->name('products.inline-update');
 	Route::resource('products', AdminProductController::class)->names(['index' => 'products.index', 'show' => 'products.show']);
 	Route::resource('projects', AdminProjectController::class)->names(['index' => 'projects.index', 'show' => 'projects.show']);
 	Route::resource('articles', AdminArticleController::class);

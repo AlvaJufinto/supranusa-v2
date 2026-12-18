@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\Brand;
 use App\Observers\AssetUploadObserver;
 use App\Services\AssetServer;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
@@ -161,6 +162,25 @@ class ProductController extends Controller
 		return redirect()
 			->route('admin.products.index', ['brand_id' => $product->brand_id])
 			->with('success', 'Product updated.');
+	}
+
+	public function inlineUpdate(Request $request, Product $product): JsonResponse
+	{
+		$data = $request->validate([
+			'name' => 'sometimes|required|string|max:255',
+			'order' => 'sometimes|required|integer',
+		]);
+
+		if (array_key_exists('name', $data)) {
+			$data['slug'] = Str::slug($data['name']);
+		}
+
+		$product->update($data);
+
+		return response()->json([
+			'name' => $product->name,
+			'order' => $product->order,
+		]);
 	}
 
 	public function destroy(Product $product): RedirectResponse
