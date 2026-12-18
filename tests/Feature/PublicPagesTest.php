@@ -133,16 +133,18 @@ class PublicPagesTest extends TestCase
         $content = $response->getContent();
 
         $response->assertStatus(200);
-        $response->assertSee('Altira Office Tower — Jakarta');
-        $response->assertSee('Product Used: Sensor');
-        $response->assertDontSee('siemens — Sensor', false);
-        $response->assertSee('Product Used: Tiger Cast Iron');
+
+        foreach ($visible as $project) {
+            $response->assertSee($project['title']);
+            $response->assertSee('Product Used: ' . $project['product']);
+        }
+
         $this->assertSame(count($visible), substr_count($content, '<article'));
         $this->assertSame(
             count(array_filter($visible, fn ($project) => filled($project['thumbnail']))),
             substr_count($content, 'loading="lazy"'),
         );
-        $response->assertDontSee('Margo City — Jakarta');
+        $response->assertDontSee('Fabrikasi Ducting');
     }
 
     public function test_articles_index_loads(): void

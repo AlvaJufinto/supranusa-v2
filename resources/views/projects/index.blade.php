@@ -13,7 +13,7 @@
 
     {{-- Page Header --}}
     <div class="relative flex min-h-[280px] items-center justify-center bg-cover bg-center lg:min-h-[360px]"
-      style="background-image: url('https://plus.unsplash.com/premium_photo-1733317372362-d34c198096bd?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D');">
+      style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhtsgQAp1V1_xaZDRRWyikqWyeObmswfIqlMQDyUVxEw&s=10');">
 
       {{-- Dark Overlay --}}
       <div class="absolute inset-0 bg-black/50"></div>

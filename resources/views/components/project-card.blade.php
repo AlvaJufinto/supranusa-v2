@@ -10,7 +10,8 @@
     <div class="relative mb-5 aspect-video overflow-hidden rounded-xl bg-slate-100">
       @if ($image)
         <img src="{{ $image }}" alt="{{ data_get($project, 'title') }}" loading="lazy" decoding="async"
-          referrerpolicy="no-referrer" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          referrerpolicy="no-referrer" class="h-full w-full object-cover"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       @endif
       <div @if ($image) style="display: none" @endif role="img" aria-label="No image available"
         class="absolute inset-0 flex items-center justify-center bg-slate-100 text-slate-400">
@@ -25,7 +26,7 @@
   <div class="flex items-start justify-between gap-4">
     <div class="min-w-0">
       @if ($project->brand)
-        <p class="text-brand mb-1.5 text-xs font-bold uppercase tracking-widest">
+        <p class="text-brand mb-1.5 text-xl font-bold uppercase">
           {{ $project->brand }}
         </p>
       @endif
@@ -35,12 +36,12 @@
       </h3>
       <div class="mt-2 min-h-[1.25rem]">
         @if ($project->company)
-          <p class="truncate text-sm font-medium text-slate-500">
+          <p class="text-bsae truncate font-bold text-slate-500">
             {{ $project->company }}
           </p>
         @endif
         @if ($product)
-          <p class="mt-1 text-base font-bold leading-snug text-slate-900">
+          <p class="mt-1 text-base font-bold leading-snug text-slate-500">
             Product Used: {{ $product }}
           </p>
         @endif

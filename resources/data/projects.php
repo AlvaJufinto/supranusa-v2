@@ -17,7 +17,7 @@ return [
 	[
 		'brand' => 'siemens',
 		'title' => 'Hotel Indonesia Kempinski — Jakarta',
-		'year' => null,
+		'year' => 2026,
 		'company' => '—',
 		'description' => 'Flow Meter, Sensor',
 		'product' => 'Flow Meter, Sensor',
@@ -27,7 +27,7 @@ return [
 	[
 		'brand' => 'siemens',
 		'title' => 'Gereja NDC PIK 2 — Tangerang',
-		'year' => null,
+		'year' => 2025,
 		'company' => '—',
 		'description' => 'PDV, PICV, Motorized Valve, Thermostat',
 		'product' => 'PDV, PICV, Motorized Valve, Thermostat',
@@ -87,7 +87,7 @@ return [
 	[
 		'brand' => 'siemens',
 		'title' => 'IKEA Jakarta Garden City — Cakung',
-		'year' => null,
+		'year' => 2020,
 		'company' => '—',
 		'description' => 'Motorized Valve & Actuator (PICV), Energy Meter, Flow Meter',
 		'product' => 'Motorized Valve & Actuator (PICV), Energy Meter, Flow Meter',
@@ -255,7 +255,7 @@ return [
 	[
 		'brand' => 'vasen',
 		'title' => 'Metro Bandung Supermall — Bandung',
-		'year' => null,
+		'year' => 2025,
 		'company' => '—',
 		'description' => 'PPR Pipe',
 		'product' => 'PPR Pipe',
@@ -267,7 +267,7 @@ return [
 	[
 		'brand' => 'hira',
 		'title' => 'Hotel Novotel — Batam',
-		'year' => null,
+		'year' => 2025,
 		'company' => '—',
 		'description' => 'Flexible Duct',
 		'product' => 'Flexible Duct',
@@ -277,7 +277,7 @@ return [
 	[
 		'brand' => 'hira',
 		'title' => 'RSUD Kalideres — Jakarta',
-		'year' => null,
+		'year' => 2022,
 		'company' => '—',
 		'description' => 'Aluminium Tape',
 		'product' => 'Aluminium Tape',
@@ -287,7 +287,7 @@ return [
 	[
 		'brand' => 'hira',
 		'title' => 'LG Battery — Karawang',
-		'year' => null,
+		'year' => 2022,
 		'company' => '—',
 		'description' => 'Flexible Duct',
 		'product' => 'Flexible Duct',
