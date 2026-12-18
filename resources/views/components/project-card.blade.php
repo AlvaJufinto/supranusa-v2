@@ -1,6 +1,7 @@
 @php
   $showImage = $showImage ?? false;
   $image = data_get($project, 'thumbnail');
+  $product = data_get($project, 'product');
 @endphp
 
 <article
@@ -36,6 +37,11 @@
         @if ($project->company)
           <p class="truncate text-sm font-medium text-slate-500">
             {{ $project->company }}
+          </p>
+        @endif
+        @if ($product)
+          <p class="mt-1 text-base font-bold leading-snug text-slate-900">
+            Product Used: {{ $product }}
           </p>
         @endif
       </div>

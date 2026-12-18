@@ -127,16 +127,21 @@ class PublicPagesTest extends TestCase
     public function test_projects_index_shows_static_projects(): void
     {
         $data = require resource_path('data/projects.php');
+        $visible = array_filter($data, fn ($project) => $project['brand'] !== 'ducting');
 
         $response = $this->get(route('projects.index'));
         $content = $response->getContent();
 
         $response->assertStatus(200);
-        $this->assertCount(35, $data);
-        $this->assertCount(21, array_filter($data, fn ($project) => filled($project['thumbnail'])));
         $response->assertSee('Altira Office Tower — Jakarta');
-        $this->assertSame(31, substr_count($content, '<article'));
-        $this->assertSame(21, substr_count($content, 'loading="lazy"'));
+        $response->assertSee('Product Used: Sensor');
+        $response->assertDontSee('siemens — Sensor', false);
+        $response->assertSee('Product Used: Tiger Cast Iron');
+        $this->assertSame(count($visible), substr_count($content, '<article'));
+        $this->assertSame(
+            count(array_filter($visible, fn ($project) => filled($project['thumbnail']))),
+            substr_count($content, 'loading="lazy"'),
+        );
         $response->assertDontSee('Margo City — Jakarta');
     }
 
