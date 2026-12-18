@@ -104,7 +104,7 @@ return [
 		'description' => 'Cooling Tower',
 		'product' => 'Cooling Tower',
 		'tags' => ['Data Center'],
-		'thumbnail' => 'https://www.datacenters.com/bdx-cgk3a-south-jakarta',
+		'thumbnail' => 'https://www.datacenters.com/_next/image?url=https%3A%2F%2Fres.cloudinary.com%2Fhjlz68xhm%2Fimage%2Fupload%2Ff_auto%2Cq_auto%2Fv1%2Flocation-assets%2Ffile_euqh2b%3F_a%3DBACMTiGT&w=1920&q=75',
 	],
 	[
 		'brand' => 'bac',
