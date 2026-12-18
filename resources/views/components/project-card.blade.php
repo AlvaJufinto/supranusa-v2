@@ -1,5 +1,26 @@
+@php
+  $showImage = $showImage ?? false;
+  $image = data_get($project, 'thumbnail');
+@endphp
+
 <article
   class="shadow-soft hover:border-brand/40 group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+  @if ($showImage)
+    <div class="relative mb-5 aspect-video overflow-hidden rounded-xl bg-slate-100">
+      @if ($image)
+        <img src="{{ $image }}" alt="{{ data_get($project, 'title') }}" loading="lazy" decoding="async"
+          referrerpolicy="no-referrer" class="h-full w-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      @endif
+      <div @if ($image) style="display: none" @endif role="img" aria-label="No image available"
+        class="absolute inset-0 flex items-center justify-center bg-slate-100 text-slate-400">
+        <svg class="h-10 w-10" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M3 16.5l4.5-4.5 4 4 3-3 6.5 6.5M5.25 5.25h13.5A2.25 2.25 0 0121 7.5v9a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 16.5v-9A2.25 2.25 0 015.25 5.25zM8.25 9.75a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+        </svg>
+      </div>
+    </div>
+  @endif
+
   <div class="flex items-start justify-between gap-4">
     <div class="min-w-0">
       @if ($project->brand)

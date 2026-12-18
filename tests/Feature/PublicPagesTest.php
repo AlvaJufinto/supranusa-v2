@@ -124,16 +124,20 @@ class PublicPagesTest extends TestCase
         $response->assertStatus(200);
     }
 
-    public function test_projects_index_shows_published_projects(): void
+    public function test_projects_index_shows_static_projects(): void
     {
-        $brand = Brand::factory()->create();
-        $published = Project::factory()->create(['brand_id' => $brand->id, 'status' => 'published']);
-        Project::factory()->create(['brand_id' => $brand->id, 'status' => 'draft']);
+        $data = require resource_path('data/projects.php');
 
         $response = $this->get(route('projects.index'));
+        $content = $response->getContent();
 
         $response->assertStatus(200);
-        $response->assertSee($published->title);
+        $this->assertCount(35, $data);
+        $this->assertCount(21, array_filter($data, fn ($project) => filled($project['thumbnail'])));
+        $response->assertSee('Altira Office Tower — Jakarta');
+        $this->assertSame(31, substr_count($content, '<article'));
+        $this->assertSame(21, substr_count($content, 'loading="lazy"'));
+        $response->assertDontSee('Margo City — Jakarta');
     }
 
     public function test_articles_index_loads(): void
